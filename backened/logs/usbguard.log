@@ -1,0 +1,25 @@
+[2026-05-16 23:21:09,081] INFO — Database schema initialised: database/usbguard.db
+[2026-05-16 23:21:09,081] INFO — Monitor started. Current USB drives: set()
+[2026-05-16 23:21:09,081] INFO — USB monitoring engine started
+[2026-05-16 23:21:09,081] INFO — Starting USB Guard API server on http://localhost:5000
+[2026-05-16 23:21:09,336] INFO — [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.51:5000
+[2026-05-16 23:21:09,336] INFO — [33mPress CTRL+C to quit[0m
+[2026-05-16 23:21:25,990] INFO — 192.168.29.51 - - [16/May/2026 23:21:25] "[33mGET / HTTP/1.1[0m" 404 -
+[2026-05-16 23:21:26,151] INFO — 192.168.29.51 - - [16/May/2026 23:21:26] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-05-17 04:12:26,435] INFO — Database schema initialised: database/usbguard.db
+[2026-05-17 04:12:26,435] INFO — Monitor started. Current USB drives: set()
+[2026-05-17 04:12:26,435] INFO — USB monitoring engine started
+[2026-05-17 04:12:26,435] INFO — Starting USB Guard API server on http://localhost:5000
+[2026-05-17 04:12:26,524] INFO — [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.29.51:5000
+[2026-05-17 04:12:26,524] INFO — [33mPress CTRL+C to quit[0m
+[2026-05-17 04:12:37,492] INFO — 127.0.0.1 - - [17/May/2026 04:12:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+[2026-05-17 04:15:19,081] INFO — [INSERT] USB connected: D: — HP USB321FD
+[2026-05-17 04:15:19,125] INFO — Watching D:\ for suspicious files
+[2026-05-17 04:21:08,900] INFO — [SCAN] D:\h;lo\New Text Document.txt — Low
+[2026-05-17 04:21:14,057] INFO — [SCAN] D:\h;lo\virus.bat.txt — Low

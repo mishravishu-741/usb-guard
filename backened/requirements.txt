@@ -1,0 +1,23 @@
+# USB Guard — Python Backend Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Web framework ──────────────────────────────────────────────
+Flask==3.0.3
+flask-cors==4.0.1          # Cross-Origin support for React dev server
+
+# ── USB & system monitoring ────────────────────────────────────
+psutil==5.9.8               # Cross-platform process/disk info
+watchdog==4.0.0             # Filesystem event monitoring (watchdog)
+pywin32==306                # Windows API (drive type detection, vol info)
+                            # ⚠ Windows only — remove on Linux/Mac
+
+# ── Database ───────────────────────────────────────────────────
+# sqlite3 is bundled with Python — no install needed
+
+# ── Utilities ─────────────────────────────────────────────────
+python-dateutil==2.9.0      # Flexible date parsing
+colorlog==6.8.2             # Coloured console logging (optional, nice to have)
+
+# ── Dev / testing ─────────────────────────────────────────────
+pytest==8.2.0
+pytest-flask==1.3.0

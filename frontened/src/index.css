@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────────────────────────────
+   USB Guard — Global Styles
+   ─────────────────────────────────────────────────────────────
+   This file is imported in src/index.js.
+   Tailwind utilities are available everywhere in the project.
+   Custom globals defined here override browser defaults.
+   ─────────────────────────────────────────────────────────────*/
+
+/* 1. Load Share Tech Mono from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+/* 2. Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 3. Box-sizing & body reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;          /* Prevent outer scroll — inner panels scroll independently */
+}
+
+body {
+  background: #030308;
+  color: #d0d0e8;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Custom scrollbar (WebKit) */
+::-webkit-scrollbar         { width: 4px; height: 4px; }
+::-webkit-scrollbar-track   { background: #030308; }
+::-webkit-scrollbar-thumb   { background: #1a1a30; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #4499ff88; }
+
+/* 5. Remove default input/button styles for components
+      that use inline styles (the dashboard overrides these) */
+input, button { font-family: inherit; }
+input::placeholder { color: #404060; }
+
+/* 6. Selection highlight */
+::selection {
+  background: #00d97e33;
+  color: #00d97e;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Utility component classes — use these in JSX with className
+   ─────────────────────────────────────────────────────────────*/
+
+@layer components {
+
+  /* Navigation sidebar button */
+  .nav-btn {
+    @apply w-full text-left flex items-center gap-2.5 px-3.5 py-2.5
+           rounded-md text-[#606080] text-xs transition-all duration-150
+           bg-transparent border-none cursor-pointer border-l-2 border-l-transparent;
+  }
+  .nav-btn:hover  { background: rgba(26,26,48,0.5); color: #d0d0e8; }
+  .nav-btn.active {
+    background: rgba(0,217,126,0.07);
+    color: #00d97e;
+    border-left-color: #00d97e;
+  }
+
+  /* Threat badge colours */
+  .badge-critical { @apply text-[10px] font-bold tracking-widest px-2 py-0.5 rounded; background:#cc44ff18; color:#cc44ff; border:1px solid #cc44ff44; }
+  .badge-high     { @apply text-[10px] font-bold tracking-widest px-2 py-0.5 rounded; background:#ff446618; color:#ff4466; border:1px solid #ff446644; }
+  .badge-medium   { @apply text-[10px] font-bold tracking-widest px-2 py-0.5 rounded; background:#f0a03018; color:#f0a030; border:1px solid #f0a03044; }
+  .badge-low      { @apply text-[10px] font-bold tracking-widest px-2 py-0.5 rounded; background:#00d97e18; color:#00d97e; border:1px solid #00d97e44; }
+
+  /* Card surface */
+  .usb-card {
+    background: #0c0c18;
+    border: 1px solid #1a1a30;
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+
+  /* Table row hover */
+  .table-row:hover { background: rgba(26,26,48,0.3); }
+
+  /* Blinking cursor indicator */
+  .blink { animation: blink 1.4s step-end infinite; }
+
+  /* Green pulsing status dot */
+  .pulse-dot { animation: pdot 2.5s ease-in-out infinite; }
+
+  /* Toast slide-in from right */
+  .slide-in { animation: slideIn 0.3s cubic-bezier(.25,.8,.25,1); }
+}
+
+/* Keyframe definitions referenced by Tailwind components above */
+@keyframes blink    { 0%,100%{opacity:1} 50%{opacity:0.2} }
+@keyframes pdot     { 0%,100%{box-shadow:0 0 0 0 rgba(0,217,126,.4)} 50%{box-shadow:0 0 0 8px rgba(0,217,126,0)} }
+@keyframes slideIn  { from{transform:translateX(120%);opacity:0} to{transform:translateX(0);opacity:1} }
